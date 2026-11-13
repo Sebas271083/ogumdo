@@ -61,8 +61,14 @@ function jsonLdEscuela(escuela) {
   return `<script type="application/ld+json">${JSON.stringify(datos).replace(/</g, "\\u003c")}</script>`;
 }
 
+// Código de verificación de Google Search Console (método "Etiqueta HTML"): solo el valor de content
+const VERIFICACION_GOOGLE = (process.env.GOOGLE_SITE_VERIFICATION || "").trim();
+
 export function headHtml({ meta, pathname, escuela }) {
   const lineas = [`<title>${escapar(meta.titulo)}</title>`];
+  if (VERIFICACION_GOOGLE) {
+    lineas.push(`<meta name="google-site-verification" content="${escapar(VERIFICACION_GOOGLE)}" />`);
+  }
   if (meta.descripcion) lineas.push(`<meta name="description" content="${escapar(meta.descripcion)}" />`);
 
   if (!meta.indexar) {
