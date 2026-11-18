@@ -1,7 +1,19 @@
 // Títulos y descripciones de cada página. Lo usa el navegador (useSeo) y también el backend
 // al renderizar en el servidor, así Google ve el mismo texto que el visitante.
 
-export const RUTAS_PUBLICAS = ['/', '/historia', '/profesor', '/galeria', '/calendario', '/descargas', '/contacto']
+import { POOMSAE } from './poomsae/catalogo'
+
+export const RUTAS_PUBLICAS = [
+  '/',
+  '/historia',
+  '/profesor',
+  '/galeria',
+  '/calendario',
+  '/descargas',
+  '/poomsae',
+  ...POOMSAE.map((p) => `/poomsae/${p.slug}`),
+  '/contacto',
+]
 
 export function metaDeRuta(pathname, escuela = {}) {
   const nombre = escuela.nombre || 'Ogum Do Taekwondo'
@@ -35,6 +47,20 @@ export function metaDeRuta(pathname, escuela = {}) {
       descripcion:
         'Historia del taekwondo, reglamentos de arbitraje, traducciones y terminología coreana, poomsae, videos y más material para descargar.',
     },
+    '/poomsae': {
+      titulo: `Poomsae en 3D: Taegeuk, Koryo y Keumgang paso a paso | ${nombre}`,
+      descripcion:
+        'Aprendé los poomsae de taekwondo en 3D: Taegeuk 1 a 8, Koryo y Keumgang, movimiento por movimiento y con los nombres en coreano.',
+    },
+    ...Object.fromEntries(
+      POOMSAE.map((p) => [
+        `/poomsae/${p.slug}`,
+        {
+          titulo: `${p.ro} (${p.ko}) en 3D paso a paso | ${nombre}`,
+          descripcion: `${p.ro} (${p.ko}): los ${p.movimientos} movimientos de este poomsae de taekwondo en 3D, con el nombre de cada técnica en coreano y su explicación.`,
+        },
+      ]),
+    ),
     '/contacto': {
       titulo: `Contacto y horarios – Taekwondo en ${zona} | ${nombre}`,
       descripcion: `Horarios, dirección y contacto de ${nombre}${escuela.direccion ? ` (${escuela.direccion})` : ''}. Reservá tu clase de prueba gratis por WhatsApp o desde la web.`,

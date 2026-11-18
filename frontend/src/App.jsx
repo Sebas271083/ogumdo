@@ -8,6 +8,8 @@ import GaleriaPage from './pages/GaleriaPage'
 import Contacto from './pages/Contacto'
 import Calendario from './pages/Calendario'
 import Descargas from './pages/Descargas'
+import Poomsae from './pages/Poomsae'
+import PoomsaeForma from './pages/PoomsaeForma'
 import Login from './pages/Login'
 import PanelAlumno from './pages/PanelAlumno'
 import Admin from './pages/admin/Admin'
@@ -23,6 +25,8 @@ export default function App() {
         <Route path="galeria" element={<GaleriaPage />} />
         <Route path="calendario" element={<Calendario />} />
         <Route path="descargas" element={<Descargas />} />
+        <Route path="poomsae" element={<Poomsae />} />
+        <Route path="poomsae/:slug" element={<PoomsaeForma />} />
         <Route path="contacto" element={<Contacto />} />
         <Route path="login" element={<Login />} />
         <Route

@@ -100,6 +100,15 @@ export default function PanelAlumno() {
             </div>
           )}
 
+          <Link className="acceso-poomsae en-panel" to="/poomsae">
+            <span aria-hidden="true">🥋</span>
+            <div>
+              <strong>Poomsae en 3D</strong>
+              <small>Taegeuk 1 a 8, Koryo y Keumgang, movimiento por movimiento</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
+
           <div className="kpis">
             {kpis.map(([valor, etiqueta]) => (
               <div className="kpi" key={etiqueta}>

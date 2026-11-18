@@ -125,6 +125,14 @@ export default function Descargas() {
 
       <section>
         <div className="container descargas">
+          <Link className="acceso-poomsae" to="/poomsae">
+            <span aria-hidden="true">🥋</span>
+            <div>
+              <strong>Poomsae en 3D</strong>
+              <small>Taegeuk 1 a 8, Koryo y Keumgang, movimiento por movimiento</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
           {!lista && <div className="cargando-chico">Cargando…</div>}
           {lista && categorias.length === 0 && <div className="empty">Todavía no hay material cargado.</div>}
           {categorias.map((c) => (

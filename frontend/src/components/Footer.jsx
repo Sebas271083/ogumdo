@@ -48,6 +48,9 @@ export default function Footer() {
                 </li>
               ))}
               <li>
+                <Link to="/poomsae">Poomsae en 3D</Link>
+              </li>
+              <li>
                 <Link to="/login">Acceso alumnos</Link>
               </li>
             </ul>

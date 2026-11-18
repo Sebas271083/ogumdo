@@ -59,7 +59,7 @@ function armarHtml({ head, html, datos, nonce }) {
 
 export async function pagina(req, res, next) {
   try {
-    const { render, metaDeRuta, RUTAS_PUBLICAS } = await cargarSsr();
+    const { render, metaDeRuta, pasosPoomsae, RUTAS_PUBLICAS } = await cargarSsr();
 
     // Una sola URL por página: /historia/ redirige a /historia. Se arma desde una sola "/" para
     // que algo como "//otro-sitio.com/" nunca termine redirigiendo a otro dominio.
@@ -74,7 +74,7 @@ export async function pagina(req, res, next) {
     // Login y paneles dependen de la sesión: se arman en el navegador y no se indexan
     const renderizar = RUTAS_PUBLICAS.includes(pathname) || meta.noEncontrada;
     const datos = renderizar
-      ? { escuela, profesor: await leerContenido("profesor"), ...(await datosPublicos()) }
+      ? { escuela, profesor: await leerContenido("profesor"), poomsae: pasosPoomsae(pathname), ...(await datosPublicos()) }
       : { escuela };
 
     let html = "";

@@ -83,6 +83,14 @@ Las notificaciones necesitan claves VAPID: generá un par con `npm run vapid` (e
 `VAPID_PUBLIC_KEY` y `VAPID_PRIVATE_KEY`. Usá **siempre el mismo par**: si cambia, cada usuario tiene que volver
 a activar las notificaciones. Sin claves, la web funciona igual pero sin notificaciones.
 
+## Poomsae en 3D
+
+En `/poomsae` están Taegeuk 1 a 8, Koryo y Keumgang, cada uno con su página (`/poomsae/taegeuk-1`, `/poomsae/koryo`...).
+
+- Movimientos, nombres en coreano y explicaciones: `frontend/src/poomsae/formas.js`.
+- Visor 3D (three.js, se descarga solo al entrar a una forma): `frontend/src/poomsae/visor.js`.
+- Dibujos de cada paso: `frontend/public/img/dibujos/`.
+
 ## Producción
 
 ```bash
