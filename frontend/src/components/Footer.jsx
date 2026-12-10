@@ -51,6 +51,9 @@ export default function Footer() {
                 <Link to="/poomsae">Poomsae en 3D</Link>
               </li>
               <li>
+                <Link to="/vocabulario">Vocabulario en coreano</Link>
+              </li>
+              <li>
                 <Link to="/login">Acceso alumnos</Link>
               </li>
             </ul>

@@ -108,6 +108,14 @@ export default function PanelAlumno() {
             </div>
             <span aria-hidden="true">→</span>
           </Link>
+          <Link className="acceso-poomsae en-panel" to="/vocabulario">
+            <span aria-hidden="true">태</span>
+            <div>
+              <strong>Vocabulario en coreano</strong>
+              <small>Las palabras del apunte, con juegos para practicar</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="kpis">
             {kpis.map(([valor, etiqueta]) => (

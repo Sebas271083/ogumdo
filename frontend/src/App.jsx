@@ -10,6 +10,7 @@ import Calendario from './pages/Calendario'
 import Descargas from './pages/Descargas'
 import Poomsae from './pages/Poomsae'
 import PoomsaeForma from './pages/PoomsaeForma'
+import Vocabulario from './pages/Vocabulario'
 import Login from './pages/Login'
 import PanelAlumno from './pages/PanelAlumno'
 import Admin from './pages/admin/Admin'
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="descargas" element={<Descargas />} />
         <Route path="poomsae" element={<Poomsae />} />
         <Route path="poomsae/:slug" element={<PoomsaeForma />} />
+        <Route path="vocabulario" element={<Vocabulario />} />
         <Route path="contacto" element={<Contacto />} />
         <Route path="login" element={<Login />} />
         <Route

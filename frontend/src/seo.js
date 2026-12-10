@@ -12,6 +12,7 @@ export const RUTAS_PUBLICAS = [
   '/descargas',
   '/poomsae',
   ...POOMSAE.map((p) => `/poomsae/${p.slug}`),
+  '/vocabulario',
   '/contacto',
 ]
 
@@ -61,6 +62,11 @@ export function metaDeRuta(pathname, escuela = {}) {
         },
       ]),
     ),
+    '/vocabulario': {
+      titulo: `Vocabulario de taekwondo en coreano: traducciones y juegos | ${nombre}`,
+      descripcion:
+        'Qué significa cada palabra coreana del taekwondo: técnicas, posiciones, números, competencia y más, con juegos para practicar y un buscador.',
+    },
     '/contacto': {
       titulo: `Contacto y horarios – Taekwondo en ${zona} | ${nombre}`,
       descripcion: `Horarios, dirección y contacto de ${nombre}${escuela.direccion ? ` (${escuela.direccion})` : ''}. Reservá tu clase de prueba gratis por WhatsApp o desde la web.`,

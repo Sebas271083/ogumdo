@@ -91,6 +91,13 @@ En `/poomsae` están Taegeuk 1 a 8, Koryo y Keumgang, cada uno con su página (`
 - Visor 3D (three.js, se descarga solo al entrar a una forma): `frontend/src/poomsae/visor.js`.
 - Dibujos de cada paso: `frontend/public/img/dibujos/`.
 
+## Vocabulario en coreano
+
+En `/vocabulario` está el juego con las palabras del apunte (Entrenar, Kiorugui, Memoria y Tarjetas) y el vocabulario completo con buscador.
+
+- Palabras: `frontend/src/vocabulario/datos.js` (tal cual el apunte).
+- Juego (se descarga solo en esa página): `frontend/src/vocabulario/juego.js`. El progreso se guarda en el navegador de cada alumno.
+
 ## Producción
 
 ```bash
