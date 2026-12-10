@@ -10,6 +10,8 @@ export const LINKS = [
   ['/galeria', 'Galería'],
   ['/calendario', 'Calendario'],
   ['/descargas', 'Material'],
+  ['/poomsae', 'Poomsae'],
+  ['/vocabulario', 'Vocabulario'],
   ['/contacto', 'Contacto'],
 ]
 
