@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useEscuela } from '../context/EscuelaContext'
-import { LINKS } from './Header'
+import { APRENDER, LINKS } from './Header'
 
 const ICONOS_REDES = {
   instagram: (
@@ -42,7 +42,7 @@ export default function Footer() {
           <div>
             <h4>Navegación</h4>
             <ul>
-              {LINKS.map(([to, texto]) => (
+              {[...LINKS, ...APRENDER].map(([to, texto]) => (
                 <li key={to}>
                   <Link to={to}>{texto}</Link>
                 </li>

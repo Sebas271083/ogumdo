@@ -116,6 +116,14 @@ export default function PanelAlumno() {
             </div>
             <span aria-hidden="true">→</span>
           </Link>
+          <Link className="acceso-poomsae en-panel" to="/reglamento">
+            <span aria-hidden="true">심</span>
+            <div>
+              <strong>Reglamento de combate</strong>
+              <small>Puntos, gam-jeom y round de oro, con juegos para hacer de árbitro</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="kpis">
             {kpis.map(([valor, etiqueta]) => (

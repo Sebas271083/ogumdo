@@ -144,6 +144,34 @@ p { margin: 0 0 1em; }
 .nav .btn { margin-left: 0.5rem; }
 .menu-toggle { display: none; background: none; border: 0; color: var(--text); cursor: pointer; padding: 0.5rem; }
 .menu-toggle span { display: block; width: 26px; height: 2px; background: currentColor; margin: 6px 0; }
+/* Desplegable "Aprender" del menú (Poomsae, Vocabulario, Reglamento) */
+.nav-item { display: contents; }
+.nav-grupo { position: relative; }
+.nav-grupo-btn {
+  background: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.92rem;
+  padding: 0.5rem 0.75rem; border-radius: 999px; color: var(--muted); transition: color 0.2s, background 0.2s;
+}
+.nav-grupo-btn:hover, .nav-grupo-btn.active, .nav-grupo.abierto .nav-grupo-btn { color: var(--text); }
+.nav-grupo-btn.active { background: rgba(255, 255, 255, 0.07); }
+.nav-grupo-btn span { display: inline-block; font-size: 0.75em; margin-left: 2px; transition: transform 0.2s; }
+.nav-grupo.abierto .nav-grupo-btn span { transform: rotate(180deg); }
+.nav-sub {
+  position: absolute; top: 100%; left: 0; margin-top: 10px; min-width: 240px; z-index: 5;
+  display: none; flex-direction: column; gap: 2px; padding: 0.5rem;
+  background: rgba(11, 13, 18, 0.98); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+}
+/* Puente invisible para que el hover no se corte entre el botón y la lista */
+.nav-sub::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav-grupo.abierto .nav-sub { display: flex; }
+@media (hover: hover) and (min-width: 1161px) { .nav-grupo:hover .nav-sub { display: flex; } }
+.nav .nav-sub a:not(.btn) { border-radius: 10px; white-space: nowrap; }
+@media (max-width: 1160px) {
+  /* En el menú del celular se ven las tres directamente, bajo el título "Aprender" */
+  .nav-grupo-btn { display: none; }
+  .nav-sub { position: static; display: flex; margin: 0; padding: 0; min-width: 0; background: none; border: 0; box-shadow: none; }
+  .nav-sub::before { content: 'Aprender'; position: static; height: auto; padding: 0.9rem 1rem 0.3rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .nav .nav-sub a:not(.btn) { padding-left: 1.75rem; }
+}
 
 /* ========== Hero (banner con GIF) ========== */
 .hero {
@@ -830,7 +858,8 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red)
   font-family: var(--font-body);
 }
 .voc * { box-sizing: border-box; min-width: 0; }
-.voc h2 { font-family: var(--hanja); font-weight: 400; font-size: 24px; line-height: 1.05; letter-spacing: 0; margin: 28px 0 12px; }
+/* Títulos con la tipografía de títulos del sitio: Black Han Sans no tiene tildes ni ¿ ¡ */
+.voc h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: 0.02em; margin: 28px 0 12px; }
 .voc button { font: inherit; color: inherit; cursor: pointer; }
 .voc button:focus-visible, .voc input:focus-visible { outline: 3px solid var(--vblue); outline-offset: 2px; }
 .voc [hidden] { display: none !important; }
@@ -975,6 +1004,87 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red)
 .glosario td:first-child { font-weight: 700; white-space: nowrap; }
 .glosario tbody tr:hover { background: none; }
 
+/* ========== Reglamento (juego) ========== */
+/* Usa la base del juego de vocabulario (.voc) y agrega lo propio */
+.regl .vcard { text-align: left; }
+.regl .arena svg { max-height: 44vh; }
+.regl .sin-margen-arriba { margin-top: 0; }
+.regl .lic { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.regl .lic .bar { width: 110px; height: 8px; border-radius: 4px; background: var(--vpanel); overflow: hidden; border: 1px solid var(--line); }
+.regl .lic .bar i { display: block; height: 100%; width: 0; background: var(--vblue); transition: width .4s; }
+.regl .badge { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #111; color: #fff; font: 15px var(--hanja); border: 1px solid var(--line); }
+.regl .sit { font-size: clamp(19px, 3vw, 24px); font-weight: 700; line-height: 1.3; margin: 0 0 4px; text-wrap: pretty; }
+.regl .ask { margin: 0; }
+.regl .mt10 { margin-top: 10px; }
+.regl .opts { margin-top: 16px; }
+@media (max-width: 560px) { .regl .opts { grid-template-columns: minmax(0, 1fr); } }
+.regl .opt { min-height: 56px; font-size: 16px; }
+.regl .opt kbd { flex: none; }
+.regl .vf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.regl .vf .opt { justify-content: center; font: 28px var(--hanja); min-height: 80px; }
+.regl .vf-lab { font: 14px var(--font-body); margin-left: 8px; }
+.regl .fb { margin-top: 14px; min-height: 0; display: none; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--vbg); border-left: 5px solid var(--vok); font-weight: 400; }
+.regl .fb.on { display: flex; }
+.regl .fb.bad { border-left-color: var(--vbad); color: var(--ink); }
+.regl .fb p { margin: 0; flex: 1 1 260px; }
+.regl .fb strong { display: block; }
+.regl .board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+.regl .side { border-radius: 14px; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+.regl .side span { font-weight: 700; }
+.regl .side b { font: clamp(34px, 6vw, 52px)/1 var(--hanja); }
+.regl .ch { background: #0047a0; }
+.regl .ho { background: #cd2e3a; }
+.regl .tag { display: inline-block; font-size: 13px; padding: 3px 12px; border-radius: 999px; background: #111; color: #fff; margin-bottom: 8px; }
+.regl .notes { margin: 8px 0 0; padding-left: 20px; }
+.regl .notes li { margin: 3px 0; }
+.regl .seqdone { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 6px; counter-reset: n; }
+.regl .seqdone li { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; border-radius: 10px; background: var(--vbg); border: 1px solid var(--line); counter-increment: n; }
+.regl .seqdone li::before { content: counter(n); font: 16px var(--hanja); color: var(--vblue); min-width: 20px; }
+.regl .seqdone b { font: 18px var(--hanja); font-weight: 400; min-width: 110px; }
+.regl .pool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.regl .pool .opt { min-height: 48px; font-family: var(--hanja); font-weight: 400; font-size: 18px; }
+.regl .miss { max-width: 640px; }
+.regl .miss li { display: block; padding: 10px 12px; }
+/* Escena: el luchador que actúa se mueve, patea, gira o se cae */
+.regl .act { transition: transform .3s; transform-origin: 0px 150px; }
+.regl .leg2 { transform-origin: 5px 90px; transition: transform .14s; }
+.regl .arm1 { transform-origin: 12px 46px; transition: transform .14s; }
+.regl .shin { transform-origin: 12px 118px; transition: transform .14s; }
+.regl .lunge { transform: translateX(26px); }
+.regl .grab, .regl .clinch { transform: translateX(42px); }
+.regl .clash { transform: translateX(32px); }
+.regl .back { transform: translateX(-70px); }
+.regl .close { transform: translateX(34px); }
+.regl .out { transform: translateX(-160px); }
+.regl .fall { transform: translateX(-24px) rotate(-78deg); }
+.regl .kb .leg2 { transform: rotate(-95deg); }
+.regl .kh .leg2 { transform: rotate(-140deg); }
+.regl .kl .leg2 { transform: rotate(-45deg); }
+.regl .kn .leg2 { transform: rotate(-100deg); }
+.regl .kn .shin { transform: rotate(110deg); }
+.regl .kblock .leg2, .regl .kc .leg2 { transform: rotate(-82deg); }
+.regl .pu .arm1 { transform: translate(14px, 6px); }
+.regl .ph .arm1 { transform: translate(12px, -24px); }
+.regl .grab .arm1 { transform: translate(14px, 4px); }
+.regl .spin { animation: regl-spin .45s; }
+.regl .bub { opacity: 0; transition: opacity .2s; }
+.regl .bub.on { opacity: 1; }
+.regl .nope { animation: regl-nope .3s; border-color: var(--vbad) !important; }
+@keyframes regl-spin { 50% { transform: scaleX(-1); } }
+@keyframes regl-nope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .regl .spin, .regl .nope { animation: none !important; } }
+
+/* Resumen del reglamento (debajo del juego) */
+.regl-resumen .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0.5rem 2rem; }
+.regl-resumen h3 { font-size: 1.3rem; color: #6d8cff; margin: 1.25rem 0 0.5rem; }
+.regl-resumen ul { margin: 0; padding-left: 1.25rem; }
+.regl-resumen li { margin: 0.2rem 0; color: var(--muted); }
+.regl-resumen li strong { color: var(--text); }
+.regl-resumen table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.regl-resumen td { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--border); }
+.regl-resumen td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.regl-resumen tbody tr:hover { background: none; }
+
 /* ========== Videos de YouTube ========== */
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
 .video-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
@@ -1077,7 +1187,7 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red)
 
 /* ========== Responsive ========== */
 /* Con 7 secciones el menú horizontal deja de entrar antes que el resto del diseño */
-@media (max-width: 1260px) {
+@media (max-width: 1160px) {
   .menu-toggle { display: block; }
   /* Anclado justo debajo del header (que es fixed), siempre en el mismo lugar haya scroll o no */
   .nav {

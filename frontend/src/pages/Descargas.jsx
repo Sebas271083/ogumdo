@@ -141,6 +141,14 @@ export default function Descargas() {
             </div>
             <span aria-hidden="true">→</span>
           </Link>
+          <Link className="acceso-poomsae" to="/reglamento">
+            <span aria-hidden="true">심</span>
+            <div>
+              <strong>Reglamento de combate</strong>
+              <small>Puntos, gam-jeom y round de oro, con juegos para hacer de árbitro</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
           {!lista && <div className="cargando-chico">Cargando…</div>}
           {lista && categorias.length === 0 && <div className="empty">Todavía no hay material cargado.</div>}
           {categorias.map((c) => (

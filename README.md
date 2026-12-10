@@ -98,6 +98,15 @@ En `/vocabulario` está el juego con las palabras del apunte (Entrenar, Kiorugui
 - Palabras: `frontend/src/vocabulario/datos.js` (tal cual el apunte).
 - Juego (se descarga solo en esa página): `frontend/src/vocabulario/juego.js`. El progreso se guarda en el navegador de cada alumno.
 
+## Reglamento de combate
+
+En `/reglamento` está el juego del reglamento WT (Sé el árbitro, ¿Quién gana?, Ordená las voces y Verdadero o falso) con el resumen del reglamento debajo.
+
+- Jugadas, casos, preguntas y resumen: `frontend/src/reglamento/datos.js`.
+- Juego (se descarga solo en esa página): `frontend/src/reglamento/juego.js`. La licencia de árbitro se guarda en el navegador de cada alumno.
+
+Poomsae, Vocabulario y Reglamento están juntos en el menú **Aprender**.
+
 ## Producción
 
 ```bash
@@ -126,7 +135,7 @@ Los textos de `backend/contenido/*.json` quedan dentro de la imagen: para cambia
 
 ## SEO
 
-En producción las páginas públicas (`/`, `/historia`, `/profesor`, `/galeria`, `/contacto`) se renderizan
+En producción las páginas públicas (inicio, historia, Sabonim, galería, calendario, material, poomsae, vocabulario, reglamento y contacto) se renderizan
 en el servidor con los datos actuales, así Google recibe el contenido completo sin ejecutar JavaScript.
 Cada página lleva:
 
