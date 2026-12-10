@@ -904,7 +904,44 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red)
 .voc .tile.ko.up { font-family: var(--hanja); font-weight: 400; font-size: clamp(16px, 2.8vw, 22px); }
 .voc .tile.done { background: color-mix(in srgb, var(--vok) 16%, var(--vbg)); border-color: var(--vok); color: var(--ink); cursor: default; }
 .voc .tile .back { font-family: var(--hanja); font-size: 26px; opacity: .9; }
-.voc .flash { min-height: 260px; display: grid; place-items: center; width: 100%; }
+/* Tarjetas: mazo con dos caras que gira en 3D */
+.voc .mazo { position: relative; perspective: 1200px; margin: 6px 6px 18px; }
+.voc .mazo::before, .voc .mazo::after { content: ''; position: absolute; inset: 0; border-radius: 20px; background: #1d2644; border: 1px solid var(--line); transition: opacity .3s; }
+.voc .mazo::before { transform: translate(10px, 12px) rotate(2.5deg); opacity: .55; }
+.voc .mazo::after { transform: translate(5px, 6px) rotate(1.2deg); opacity: .8; }
+.voc .mazo.ultima::before, .voc .mazo.ultima::after { opacity: 0; }
+.voc .mov { position: relative; z-index: 1; transition: transform .28s ease-in, opacity .28s ease-in; }
+.voc .mov.sale-der { transform: translateX(115%) rotate(14deg); opacity: 0; }
+.voc .mov.sale-izq { transform: translateX(-115%) rotate(-14deg); opacity: 0; }
+.voc .mov.entra { animation: voc-entra .26s ease-out; }
+@keyframes voc-entra { from { transform: translate(5px, 6px) rotate(1.2deg) scale(.97); } to { transform: none; } }
+.voc .carta { display: grid; width: 100%; padding: 0; border: 0; border-radius: 20px; background: none; text-align: center; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3, 1.3, .5, 1); }
+.voc .carta.girada { transform: rotateY(180deg); }
+.voc .quieta, .voc .quieta * { transition: none !important; animation: none !important; }
+.voc .cara {
+  grid-area: 1 / 1; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 48px clamp(18px, 4vw, 36px) 28px; border-radius: 20px; position: relative; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.voc .cara > span { display: block; }
+.voc .frente { background: linear-gradient(160deg, #22305a, #151c33 70%); border: 1px solid var(--line); }
+.voc .frente::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: linear-gradient(90deg, var(--vred) 50%, var(--vblue) 50%); }
+.voc .frente::after { content: '태권도'; position: absolute; right: 14px; bottom: 6px; font-family: var(--hanja); font-size: 46px; opacity: .06; }
+.voc .dorso { transform: rotateY(180deg); background: linear-gradient(160deg, #fbf8f1, #ece6d8); color: #141a2c; border: 1px solid #d8d0bd; }
+.voc .dorso::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: #111; }
+.voc .cara .cat { background: none; border: 0; padding: 0; border-radius: 0; position: absolute; top: 20px; left: 18px; right: 18px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.voc .dorso .cat { color: #6b6455; }
+.voc .cara .ask { margin: 0; }
+.voc .dorso .ko { font-family: var(--hanja); font-size: 18px; color: #6b6455; }
+.voc .dorso .term.es { color: #141a2c; }
+@media (prefers-reduced-motion: reduce) {
+  .voc .carta, .voc .mov { transition: opacity .2s; }
+  .voc .carta.girada, .voc .dorso { transform: none; }
+  .voc .carta.girada .frente, .voc .carta:not(.girada) .dorso { visibility: hidden; }
+  .voc .mov.sale-der, .voc .mov.sale-izq { transform: none; }
+  .voc .mov.entra { animation: none; }
+}
 .voc .res { text-align: center; }
 .voc .res-tit { font-size: clamp(28px, 5vw, 42px); margin-top: 0; }
 .voc .big { font-family: var(--hanja); font-size: clamp(48px, 10vw, 84px); color: var(--vred); line-height: 1; }

@@ -67,7 +67,7 @@ const MARCADO = `
 <div class="vista" id="s-cards" hidden>
   <div class="band chica">
     <div class="gamehead"><h2 class="sin-margen">Tarjetas</h2><span class="vstat">Te faltan <b id="fLeft">0</b></span><span class="vstat">Ya sabés <b id="fKnown">0</b></span></div>
-    <button class="vcard flash" id="flash" aria-live="polite"></button>
+    <div class="mazo" id="mazo"><div class="mov" id="fMov"><button class="carta" id="flash"><span class="cara frente" id="fFrente" aria-live="polite"></span><span class="cara dorso" id="fDorso" aria-live="polite"></span></button></div></div>
     <div class="row centro mt"><button class="vbtn" id="fAgain">Repasar de nuevo</button><button class="vbtn blue" id="fFlip">Dar vuelta</button><button class="vbtn pri" id="fKnow">La sé</button></div>
     <p class="hint centro">Espacio da vuelta la tarjeta, flecha derecha = la sé, flecha izquierda = repasar.</p>
   </div>
@@ -232,15 +232,37 @@ ${fighter(220, '#0047a0', 1, el.id + '-me')}${fighter(380, '#cd2e3a', -1, el.id 
 
   /* TARJETAS */
   let F
-  function startCards() { F = { deck: shuf(pool()), known: 0, flip: false }; show('cards'); renderCard() }
+  function startCards() { F = { deck: shuf(pool()), known: 0, flip: false, busy: false }; show('cards'); renderCard() }
+  // Sin animación: para cambiar de tarjeta sin que se la vea girar de vuelta
+  function sinAnim(el, f) { el.classList.add('quieta'); f(); void el.offsetWidth; el.classList.remove('quieta') }
+  // La cara de atrás no se lee mientras no está a la vista
+  function caras() { $('fFrente').toggleAttribute('aria-hidden', F.flip); $('fDorso').toggleAttribute('aria-hidden', !F.flip) }
   function renderCard() {
     $('fLeft').textContent = F.deck.length; $('fKnown').textContent = F.known; const t = F.deck[0]
-    if (!t) { $('flash').innerHTML = '<div><div class="term">¡Listo!</div><p class="ask">Repasaste todas las tarjetas de estos temas.</p></div>'; return }
-    $('flash').innerHTML = F.flip ? `<div><p class="ask">${esc(t.ko)}</p><div class="term es">${esc(t.es)}</div><span class="cat">${CATS[t.c]}</span></div>` : `<div><div class="term">${esc(t.ko)}</div><p class="ask">Tocá para ver la traducción</p></div>`
+    $('mazo').classList.toggle('ultima', F.deck.length <= 1)
+    const carta = $('flash')
+    sinAnim(carta, () => carta.classList.remove('girada')); caras()
+    if (!t) { $('fFrente').innerHTML = '<span class="cat">Tarjetas</span><span class="term">¡Listo!</span><span class="ask">Repasaste todas las tarjetas de estos temas.</span>'; $('fDorso').innerHTML = ''; return }
+    $('fFrente').innerHTML = `<span class="cat">${CATS[t.c]}</span><span class="term">${esc(t.ko)}</span><span class="ask">Tocá para dar vuelta</span>`
+    $('fDorso').innerHTML = `<span class="cat">${CATS[t.c]}</span><span class="ko">${esc(t.ko)}</span><span class="term es">${esc(t.es)}</span>`
   }
-  const flip = () => { F.flip = !F.flip; renderCard() }
-  const know = () => { if (!F.deck.length) return; F.deck.shift(); F.known++; F.flip = false; renderCard() }
-  const again = () => { if (!F.deck.length) return; const t = F.deck.shift(); F.deck.splice(Math.min(3, F.deck.length), 0, t); F.flip = false; renderCard() }
+  const flip = () => {
+    if (!F.deck.length || F.busy) return
+    F.flip = !F.flip; $('flash').classList.toggle('girada', F.flip); caras()
+  }
+  // La tarjeta sale hacia un costado y la siguiente sube desde el mazo
+  function pasar(lado, cambiar) {
+    if (!F.deck.length || F.busy) return
+    F.busy = true; const mov = $('fMov')
+    mov.classList.add(lado)
+    later(() => {
+      cambiar(); F.flip = false
+      sinAnim(mov, () => mov.classList.remove(lado)); renderCard()
+      mov.classList.add('entra'); later(() => { mov.classList.remove('entra'); F.busy = false }, 260)
+    }, 280)
+  }
+  const know = () => pasar('sale-der', () => { F.deck.shift(); F.known++ })
+  const again = () => pasar('sale-izq', () => { const t = F.deck.shift(); F.deck.splice(Math.min(3, F.deck.length), 0, t) })
   $('flash').onclick = flip; $('fFlip').onclick = flip; $('fKnow').onclick = know; $('fAgain').onclick = again
 
   /* resultados */
