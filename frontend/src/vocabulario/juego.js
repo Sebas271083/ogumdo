@@ -117,15 +117,37 @@ export function montarJuego(raiz) {
   /* arena y luchadores */
   function fighter(x, hogu, flip, id) {
     return `<g transform="translate(${x},60) scale(${flip},1)"><g id="${id}"><g class="idle"><g class="kick">
-<ellipse cx="0" cy="150" rx="36" ry="7" fill="#0004"/>
-<path d="M-4 92 L-20 148" stroke="#f7f7f7" stroke-width="15" stroke-linecap="round"/><path d="M-4 92 L-20 148" stroke="#0002" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 40 80"/>
-<g class="leg2"><path d="M4 92 L22 148" stroke="#fff" stroke-width="15" stroke-linecap="round"/><circle cx="24" cy="150" r="7" fill="#f1c9a5"/></g>
-<path d="M-20 40 Q0 32 20 40 L17 94 L-17 94 Z" fill="#fff" stroke="#0003"/>
-<rect x="-15" y="46" width="30" height="34" rx="9" fill="${hogu}" stroke="#fff8" stroke-width="2"/>
+<ellipse cx="0" cy="151" rx="38" ry="7" fill="#0005"/>
+<path d="M-6 90 L-14 118 L-24 144" stroke="#b9c3d2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M-6 90 L-14 118 L-24 144" stroke="#e9edf3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M-32 146 Q-26 140 -18 142 L-14 148 L-32 149Z" fill="#e9edf3" stroke="#b9c3d2" stroke-width="1.5"/>
+<path d="M-12 46 L2 68 L18 60" stroke="#b9c3d2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M-12 46 L2 68 L18 60" stroke="#e9edf3" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="15" y="54" width="10" height="10" rx="3.5" fill="#e8b994" stroke="#b9876a" stroke-width="1.2"/>
+<g class="leg2"><path d="M5 90 L12 118 L20 144" stroke="#c9d1dd" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M5 90 L12 118 L20 144" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M12 141 Q24 138 33 145 Q34 149 28 150 L13 150Z" fill="#fff" stroke="#c9d1dd" stroke-width="1.5"/>
+<rect x="12" y="141" width="12" height="4" rx="2" fill="${hogu}"/></g>
+<path d="M-19 41 Q0 33 19 41 L17 92 L-17 92Z" fill="#fff" stroke="#c9d1dd" stroke-width="1.5"/>
+<path d="M-9 37 L1 50 L10 37" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M-15 49 Q0 44 15 49 L14 80 Q0 86 -14 80Z" fill="${hogu}" stroke="#0003" stroke-width="1.5"/>
+<path d="M-11 51 Q0 47 11 51 L10 60 Q0 57 -10 60Z" fill="#fff3"/>
+<circle cx="0" cy="68" r="6.5" fill="#fff" opacity=".9"/><path d="M-6.5 68 A3.25 3.25 0 0 1 0 68 A3.25 3.25 0 0 0 6.5 68" fill="none" stroke="${hogu}" stroke-width="2"/>
 <rect class="cinto" x="-18" y="84" width="36" height="7" rx="2" stroke="#0005"/>
-<path d="M-16 46 L-28 66 L-12 70" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-<g class="arm1"><path d="M16 46 L32 60 L30 40" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="30" cy="38" r="6" fill="#f1c9a5"/></g>
-<circle cx="0" cy="22" r="14" fill="#f1c9a5"/><path d="M-15 22 A15 15 0 0 1 15 22 L15 30 L8 30 L8 20 L-15 20Z" fill="${hogu}"/><circle cx="7" cy="23" r="1.8" fill="#222"/>
+<rect class="cinto" x="3" y="83" width="7" height="9" rx="2" stroke="#0005"/>
+<path class="cinto-lazo" d="M5 91 L2 102 M8 91 L12 101" stroke-width="4" stroke-linecap="round"/>
+<g class="arm1"><path d="M12 46 L24 66 L34 48" stroke="#c9d1dd" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M12 46 L24 66 L34 48" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="29.5" y="39.5" width="11" height="11" rx="4" fill="#f1c9a5" stroke="#b9876a" stroke-width="1.2"/><path d="M33 41.5 V48.5 M36.5 41.5 V48.5" stroke="#c99a7c" stroke-width="1"/></g>
+<rect x="-5" y="30" width="10" height="8" fill="#e8b994"/>
+<circle cx="0" cy="18" r="17" fill="${hogu}" stroke="#0004" stroke-width="1.5"/>
+<path d="M-12 8 Q0 -2 12 6" stroke="#fff5" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="7" cy="20" rx="9.5" ry="11.5" fill="#f1c9a5"/>
+<path d="M4 12 Q9 10 14 12" stroke="#3a2a20" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="11" cy="17" rx="1.7" ry="2.2" fill="#222"/>
+<path d="M9 26 Q12 27.5 14 26" stroke="#9a5b45" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<circle cx="-4" cy="20" r="6.5" fill="${hogu}" stroke="#0005" stroke-width="1.5"/><circle cx="-4" cy="20" r="3" fill="#0002"/>
+<path d="M-6 33 Q4 38 15 30" stroke="${hogu}" stroke-width="4" fill="none" stroke-linecap="round"/>
 </g></g></g></g>`
   }
   function arena(el) {
