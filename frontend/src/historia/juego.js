@@ -5,7 +5,7 @@
 // vtoast) y todo acotado al contenedor del juego.
 /* eslint-disable */
 import '@fontsource/black-han-sans/latin-400.css'
-import { ST, EV, WHO } from './datos'
+import { ST, EV, WHO, PARECIDOS } from './datos'
 
 const MARCADO = `
 <div class="vtop">
@@ -178,9 +178,10 @@ export function montarHistoria(raiz) {
     if(e.target.id==='next')results(G.score,4,'¡Mapa completo!')});
   
   /* ¿QUIÉN SOY? */
+  const seParecen=(a,b)=>PARECIDOS.some(g=>g.includes(a)&&g.includes(b));
   function startWho(){G={k:'who',list:shuf(WHO).slice(0,6),n:0,score:0,miss:[]};show('who');nextWho()}
   function nextWho(){if(G.n>=G.list.length)return results(G.score,G.list.length*3,'¡Adivinaste a los personajes!',true);const w=G.list[G.n];G.shown=1;G.done=false;
-    G.opts=shuf([w[0],...shuf(WHO.filter(x=>x!==w).map(x=>x[0])).slice(0,3)]);$('wN').textContent=G.n+1;$('wP').style.width=G.n/6*100+'%';renderWho()}
+    G.opts=shuf([w[0],...shuf(WHO.filter(x=>x!==w&&!seParecen(x[0],w[0])).map(x=>x[0])).slice(0,3)]);$('wN').textContent=G.n+1;$('wP').style.width=G.n/6*100+'%';renderWho()}
   function renderWho(){const w=G.list[G.n];$('wCard').innerHTML=`<ul class="clues">${w[1].slice(0,G.done?3:G.shown).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
     ${G.done||G.shown>=3?'':`<button class="vbtn" id="more">Otra pista (vale un punto menos)</button>`}<p class="ask mt10">${G.done?'':`Si acertás ahora sumás ${4-G.shown} punto${4-G.shown>1?'s':''}.`}</p>${optsHTML(G.opts)}${fbHTML()}`;
     if(G.done){G.dis()}}

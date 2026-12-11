@@ -77,6 +77,12 @@ export const WHO=[['El general Choi Hong Hi',['Fui militar y llegué a general.'
 ['Sebastián Crismanich',['Soy taekwondista argentino.','Competí en la categoría de -80 kg.','Gané la medalla de oro en Londres 2012.']],
 ['Gabriel Taraborelli',['Representé a la Argentina en el debut olímpico oficial del taekwondo.','Competí en Sídney 2000.','Obtuve un diploma olímpico.']]];
 
+// ¿Quién soy?: personajes que comparten pistas y por eso nunca aparecen juntos como opciones
+export const PARECIDOS = [
+  ['Han Chang Kim', 'Nam Sung Choi', 'Kwan Duk Chung'],
+  ['Sebastián Crismanich', 'Gabriel Taraborelli'],
+]
+
 // Notas para el profesor: datos del apunte que se corrigieron. La página las muestra solo con sesión de admin.
 export const NOTAS = [
   "Koguryo estaba al norte de la península; Paekche al suroeste y Silla al sureste (el apunte los ubica al revés).",
