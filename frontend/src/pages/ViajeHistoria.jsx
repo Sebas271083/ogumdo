@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import PageHero from '../components/PageHero'
-import { EV } from '../historia/datos'
+import { useAuth } from '../context/AuthContext'
+import { EV, NOTAS } from '../historia/datos'
 
 // El juego (camino de paradas, minijuegos, sonidos) se descarga recién con la página abierta
 function Juego() {
@@ -30,6 +31,10 @@ function Juego() {
 }
 
 export default function ViajeHistoria() {
+  const { user } = useAuth()
+  // Las notas sobre el apunte las ve solo el profesor (no van en el HTML del servidor)
+  const profesor = user?.rol === 'admin'
+
   return (
     <>
       <PageHero
@@ -59,6 +64,18 @@ export default function ViajeHistoria() {
               </li>
             ))}
           </ol>
+
+          {profesor && (
+            <aside className="hist-notas">
+              <h2>Notas para el profesor</h2>
+              <p className="muted">Datos del apunte que se corrigieron en el juego. Solo los ves vos, con tu sesión iniciada.</p>
+              <ul>
+                {NOTAS.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
+            </aside>
+          )}
         </div>
       </section>
     </>

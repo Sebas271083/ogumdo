@@ -1158,12 +1158,15 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red)
 .hist .c-sil { color: #e0a800; }
 .hist .miss { max-width: 640px; }
 .hist .miss li { display: block; padding: 10px 12px; }
-.hist details.notes { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 16px; }
-.hist details.notes summary { font: 24px var(--font-display); letter-spacing: .02em; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-.hist details.notes li { margin: 4px 0; color: var(--soft); }
 .hist .shk { animation: hist-nope .3s; border-color: var(--vbad) !important; }
 @keyframes hist-nope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .hist .shk { animation: none; } .hist .stop, .hist .stop:hover:not(:disabled) { transform: none; } }
+
+/* Notas para el profesor (solo con sesión de admin) */
+.hist-notas { margin-top: 2.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); border-left: 4px solid #e0a800; }
+.hist-notas h2 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+.hist-notas ul { margin: 0.75rem 0 0; padding-left: 1.25rem; }
+.hist-notas li { margin: 0.3rem 0; color: var(--muted); }
 
 /* Fechas clave (debajo del juego) */
 .hist-fechas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.25rem 2rem; }

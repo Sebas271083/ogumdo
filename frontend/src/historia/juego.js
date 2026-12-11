@@ -27,19 +27,6 @@ const MARCADO = `
       <button class="mode" data-go="map"><span class="ic ic-azul">지도</span><div><strong>Mapa de los tres reinos</strong><span>Ubicá a Koguryo, Paekche y Silla</span></div></button>
       <button class="mode" data-go="who"><span class="ic ic-negro">누구</span><div><strong>¿Quién soy?</strong><span>Adiviná el personaje con la menor cantidad de pistas</span></div></button>
     </div>
-    <details class="notes">
-          <summary>Datos corregidos del apunte de historia</summary>
-          <ul>
-            <li>Koguryo estaba al norte de la península; Paekche al suroeste y Silla al sureste (el apunte los ubica al revés).</li>
-            <li>Silla unificó la península en el 668 d. C., no en el 427 (en el 427 Koguryo trasladó su capital a Pyongyang).</li>
-            <li>Choi Hong Hi estuvo preso por los japoneses en Pyongyang y la liberación de 1945 lo dejó libre; las fuentes no registran una condena a muerte en Japón.</li>
-            <li>La WTF se fundó en 1973 (el Kukkiwon se inauguró en 1972), no en 1970.</li>
-            <li>El taekwondo debutó en los Juegos Panamericanos en Indianápolis 1987, no en 1977.</li>
-            <li>El Mundial 2003 se hizo en Garmisch-Partenkirchen (Alemania), no en Sindelfingen.</li>
-            <li>El apellido del representante de Sídney 2000 se escribe Taraborelli.</li>
-            <li>La parada 7 (después de 2005) no está en el apunte: se agregó como actualización.</li>
-          </ul>
-        </details>
   </div>
 </div>
 

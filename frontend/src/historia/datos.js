@@ -79,3 +79,15 @@ export const WHO=[['El general Choi Hong Hi',['Fui militar y llegué a general.'
 ['Chong Soo Lee',['Me sumé después de los tres primeros maestros coreanos.','No fui de los que llegaron en 1967.','En 1980 dirigía la Moo Duk Kwan.']],
 ['Sebastián Crismanich',['Soy taekwondista argentino.','Competí en la categoría de -80 kg.','Gané la medalla de oro en Londres 2012.']],
 ['Gabriel Taraborelli',['Representé a la Argentina en el debut olímpico oficial del taekwondo.','Competí en Sídney 2000.','Obtuve un diploma olímpico.']]];
+
+// Notas para el profesor: datos del apunte que se corrigieron. La página las muestra solo con sesión de admin.
+export const NOTAS = [
+  "Koguryo estaba al norte de la península; Paekche al suroeste y Silla al sureste (el apunte los ubica al revés).",
+  "Silla unificó la península en el 668 d. C., no en el 427 (en el 427 Koguryo trasladó su capital a Pyongyang).",
+  "Choi Hong Hi estuvo preso por los japoneses en Pyongyang y la liberación de 1945 lo dejó libre; las fuentes no registran una condena a muerte en Japón.",
+  "La WTF se fundó en 1973 (el Kukkiwon se inauguró en 1972), no en 1970.",
+  "El taekwondo debutó en los Juegos Panamericanos en Indianápolis 1987, no en 1977.",
+  "El Mundial 2003 se hizo en Garmisch-Partenkirchen (Alemania), no en Sindelfingen.",
+  "El apellido del representante de Sídney 2000 se escribe Taraborelli.",
+  "La parada 7 (después de 2005) no está en el apunte: se agregó como actualización."
+]
