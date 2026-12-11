@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { getDestacadas, getEnlaces, getGaleria } from '../api/client'
 import { idYoutube } from '../utils/youtube'
 import VideoYoutube from '../components/VideoYoutube'
@@ -166,6 +167,16 @@ export default function Historia() {
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <Link className="acceso-poomsae acceso-historia" to="/viaje-historia">
+              <span aria-hidden="true">역</span>
+              <div>
+                <strong>Viaje por la historia</strong>
+                <small>Repasá la historia del taekwondo con preguntas y minijuegos</small>
+              </div>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

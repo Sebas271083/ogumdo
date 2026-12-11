@@ -124,6 +124,14 @@ export default function PanelAlumno() {
             </div>
             <span aria-hidden="true">→</span>
           </Link>
+          <Link className="acceso-poomsae en-panel" to="/viaje-historia">
+            <span aria-hidden="true">역</span>
+            <div>
+              <strong>Viaje por la historia</strong>
+              <small>De los tres reinos de Corea a los Juegos Olímpicos, con preguntas y minijuegos</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="kpis">
             {kpis.map(([valor, etiqueta]) => (

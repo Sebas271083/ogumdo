@@ -785,6 +785,7 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red)
 }
 .acceso-poomsae:hover { transform: translateY(-2px); }
 .acceso-poomsae.en-panel { margin: 1.5rem 0 0; }
+.acceso-historia { margin: 2.5rem auto 0; max-width: 720px; }
 .acceso-poomsae strong { display: block; font-size: 1.05rem; }
 .acceso-poomsae small { color: var(--muted); font-size: 0.88rem; }
 
@@ -1084,6 +1085,90 @@ input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red)
 .regl-resumen td { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--border); }
 .regl-resumen td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
 .regl-resumen tbody tr:hover { background: none; }
+
+/* ========== Historia (juego) ========== */
+/* Usa la base del juego de vocabulario (.voc) y agrega lo propio */
+.hist { --vgold: #e0a800; }
+.hist .vcard { text-align: left; }
+.hist .sin-margen-arriba { margin-top: 0; }
+.hist .band.ancha { max-width: 1000px; }
+.hist .prog-top { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.hist .prog-top .bar { width: 110px; height: 8px; border-radius: 4px; background: var(--vpanel); overflow: hidden; border: 1px solid var(--line); }
+.hist .prog-top .bar i { display: block; height: 100%; width: 0; background: var(--vred); transition: width .4s; }
+.hist .intro { padding-bottom: 6px; }
+.hist .intro p { margin: 0; color: var(--soft); font-size: 17px; max-width: 64ch; }
+.hist .road { background: linear-gradient(180deg, var(--vpanel), var(--vbg)); border-block: 1px solid var(--line); position: relative; }
+.hist .trail { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 22px 16px 26px; position: relative; }
+.hist .trail::before { content: ''; position: absolute; left: 0; top: 50%; border-top: 4px dashed color-mix(in srgb, var(--vred) 50%, transparent); width: calc(var(--n) * 258px + 32px); }
+.hist .stop { flex: none; width: 240px; scroll-snap-align: start; background: var(--vbg); border: 2px solid var(--line); border-radius: 18px; overflow: hidden; text-align: left; padding: 0; position: relative; z-index: 1; transition: transform .15s, border-color .15s; }
+.hist .stop:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--vblue); }
+.hist .stop svg { display: block; width: 100%; height: 120px; }
+.hist .stop .in { padding: 10px 14px 14px; }
+.hist .stop .yr { display: block; font-size: 13px; color: var(--soft); }
+.hist .stop strong { display: block; font: 24px/1.05 var(--font-display); letter-spacing: .02em; margin: 4px 0; }
+.hist .stop:disabled { cursor: not-allowed; }
+.hist .stop:disabled svg { filter: grayscale(1) opacity(.45); }
+.hist .stars { color: var(--vgold); letter-spacing: 2px; font-size: 18px; }
+.hist .stars .off { color: var(--line); }
+.hist .stars.grandes { font-size: 34px; margin: 6px 0; }
+.hist .lock, .hist .upd { position: absolute; top: 10px; border-radius: 999px; font-size: 12px; padding: 2px 10px; }
+.hist .lock { right: 10px; background: #111; color: #fff; }
+.hist .upd { left: 10px; background: var(--vgold); color: #111; font-weight: 700; }
+.hist .trailnav { display: flex; gap: 8px; justify-content: flex-end; padding: 0 16px 14px; }
+.hist .art svg { display: block; width: 100%; height: clamp(160px, 28vw, 260px); }
+.hist .read { max-width: 70ch; }
+.hist .read p { margin: 0 0 12px; font-size: 17px; }
+.hist .read .kicker { color: var(--soft); font-size: 15px; margin-bottom: 4px; }
+.hist .parada-tit { font-size: clamp(34px, 5vw, 48px); margin: 0 0 16px; }
+.hist .note { font-size: 14px; color: var(--soft); border-left: 4px solid var(--vgold); padding: 4px 12px; margin: 14px 0; }
+.hist .sit { font-size: clamp(19px, 3vw, 24px); font-weight: 700; line-height: 1.3; margin: 0 0 4px; text-wrap: pretty; }
+.hist .ask { margin: 0; }
+.hist .mt10 { margin-top: 10px; }
+.hist .opts { margin-top: 16px; }
+@media (max-width: 560px) { .hist .opts { grid-template-columns: minmax(0, 1fr); } }
+.hist .opt { min-height: 56px; font-size: 16px; }
+.hist .opt kbd { flex: none; }
+.hist .fb { margin-top: 14px; min-height: 0; display: none; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; background: var(--vbg); border-left: 5px solid var(--vok); font-weight: 400; color: var(--ink); }
+.hist .fb.on { display: flex; }
+.hist .fb.bad { border-left-color: var(--vbad); }
+.hist .fb p { margin: 0; flex: 1 1 260px; }
+.hist .fb strong { display: block; }
+.hist .seqdone { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 6px; }
+.hist .seqdone li { display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; border-radius: 10px; background: var(--vbg); border: 1px solid var(--line); }
+.hist .seqdone b { font: 18px var(--hanja); min-width: 84px; color: var(--vred); white-space: nowrap; }
+.hist .pool { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 8px; margin-top: 10px; }
+.hist .clues { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; counter-reset: c; }
+.hist .clues li { padding: 10px 14px; border-radius: 10px; background: var(--vbg); border: 1px solid var(--line); font-size: 17px; }
+.hist .clues li::before { content: 'Pista ' counter(c) ': '; counter-increment: c; font-weight: 700; color: var(--vblue); }
+.hist .mapwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+@media (max-width: 700px) { .hist .mapwrap { grid-template-columns: minmax(0, 1fr); } }
+.hist .mapa svg { display: block; width: 100%; max-height: 60vh; }
+.hist .mar { fill: #14203a; }
+.hist .japon { fill: #2a3352; }
+.hist .costa { stroke: #a6adbd; }
+.hist .reg { fill: #2a3658; stroke: #fff; stroke-width: 2; cursor: pointer; transition: fill .2s; }
+.hist .reg:hover { fill: #3a4a78; }
+.hist .reg.done { cursor: default; }
+.hist .reg.nope { fill: var(--vbad); }
+.hist .reg-kog.done { fill: #cd2e3a; }
+.hist .reg-pae.done { fill: #0047a0; }
+.hist .reg-sil.done { fill: #e0a800; }
+.hist .c-kog { color: #ff5a66; }
+.hist .c-pae { color: #6da2ff; }
+.hist .c-sil { color: #e0a800; }
+.hist .miss { max-width: 640px; }
+.hist .miss li { display: block; padding: 10px 12px; }
+.hist details.notes { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 16px; }
+.hist details.notes summary { font: 24px var(--font-display); letter-spacing: .02em; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.hist details.notes li { margin: 4px 0; color: var(--soft); }
+.hist .shk { animation: hist-nope .3s; border-color: var(--vbad) !important; }
+@keyframes hist-nope { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .hist .shk { animation: none; } .hist .stop, .hist .stop:hover:not(:disabled) { transform: none; } }
+
+/* Fechas clave (debajo del juego) */
+.hist-fechas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.25rem 2rem; }
+.hist-fechas li { display: flex; gap: 1rem; align-items: baseline; padding: 0.45rem 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+.hist-fechas strong { min-width: 5.5rem; color: #6d8cff; font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; letter-spacing: 0.02em; }
 
 /* ========== Videos de YouTube ========== */
 .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }

@@ -14,6 +14,7 @@ export const RUTAS_PUBLICAS = [
   ...POOMSAE.map((p) => `/poomsae/${p.slug}`),
   '/vocabulario',
   '/reglamento',
+  '/viaje-historia',
   '/contacto',
 ]
 
@@ -72,6 +73,11 @@ export function metaDeRuta(pathname, escuela = {}) {
       titulo: `Reglamento de combate de taekwondo WT: puntos, gam-jeom y round de oro | ${nombre}`,
       descripcion:
         'Cuánto vale cada técnica, qué es gam-jeom, cómo se gana un combate, el round de oro y las voces del árbitro, con juegos para practicar el reglamento WT.',
+    },
+    '/viaje-historia': {
+      titulo: `Historia del taekwondo en juego: de los Hwarang a los Juegos Olímpicos | ${nombre}`,
+      descripcion:
+        'Un viaje por la historia del taekwondo: los tres reinos de Corea, la ocupación japonesa, Choi Hong Hi, ITF y WTF, el camino olímpico y la llegada a la Argentina, con preguntas y minijuegos.',
     },
     '/contacto': {
       titulo: `Contacto y horarios – Taekwondo en ${zona} | ${nombre}`,

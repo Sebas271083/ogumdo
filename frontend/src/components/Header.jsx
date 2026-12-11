@@ -18,6 +18,7 @@ export const APRENDER = [
   ['/poomsae', 'Poomsae en 3D'],
   ['/vocabulario', 'Vocabulario en coreano'],
   ['/reglamento', 'Reglamento de combate'],
+  ['/viaje-historia', 'Viaje por la historia'],
 ]
 
 export default function Header() {

@@ -12,6 +12,7 @@ import Poomsae from './pages/Poomsae'
 import PoomsaeForma from './pages/PoomsaeForma'
 import Vocabulario from './pages/Vocabulario'
 import Reglamento from './pages/Reglamento'
+import ViajeHistoria from './pages/ViajeHistoria'
 import Login from './pages/Login'
 import PanelAlumno from './pages/PanelAlumno'
 import Admin from './pages/admin/Admin'
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="poomsae/:slug" element={<PoomsaeForma />} />
         <Route path="vocabulario" element={<Vocabulario />} />
         <Route path="reglamento" element={<Reglamento />} />
+        <Route path="viaje-historia" element={<ViajeHistoria />} />
         <Route path="contacto" element={<Contacto />} />
         <Route path="login" element={<Login />} />
         <Route
