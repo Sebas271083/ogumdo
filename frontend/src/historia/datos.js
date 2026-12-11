@@ -1,5 +1,5 @@
 // Historia del taekwondo, tal cual el juego original.
-// ST: paradas del viaje {id, t: título, yr: años, c: color, p: párrafos (HTML fijo), note, upd, q: preguntas [pregunta, opciones (la 1.ª es la correcta), explicación]}
+// ST: paradas del viaje {id, t: título, yr: años, c: color, p: párrafos (HTML fijo), upd, q: preguntas [pregunta, opciones (la 1.ª es la correcta), explicación]}
 // EV: hechos para "Ordená la historia" [año para ordenar, año escrito, hecho]
 // WHO: personajes de "¿Quién soy?" [nombre, tres pistas]
 /* eslint-disable */
@@ -25,7 +25,6 @@ q:[['¿En qué año Japón ocupó Corea?',['1910','1945','1955','1868'],'La ocup
 '<b>Choi Hong Hi</b> era un militar coreano que estuvo preso por los japoneses en Pyongyang por participar en el movimiento por la independencia. La liberación de 1945 lo dejó libre y más tarde llegó a <b>general</b>.',
 'Encargado de reorganizar un cuerpo del ejército, buscó maestros de artes marciales para entrenar a los soldados en el combate cuerpo a cuerpo, y combinó lo mejor de distintas artes, incluido el karate que él practicaba.',
 'En <b>1955</b>, diez años después del fin de la guerra, se adoptó el nombre <b>TAEKWONDO</b>: <b>Tae</b> = pie, <b>Kwon</b> = puño, <b>Do</b> = camino. Es decir, <b>el camino de los pies y los puños</b>.'],
-note:'Dato corregido: el apunte dice que Choi estaba condenado a muerte en Japón; las fuentes indican que estuvo preso en Pyongyang.',
 q:[['¿En qué año se adoptó el nombre Taekwondo?',['1955','1945','1966','1973'],'En 1955, diez años después del fin de la guerra.'],
 ['¿Qué significa Taekwondo?',['El camino de los pies y los puños','El arte de la mano vacía','La lucha del tigre','El camino de la espada'],'Tae = pie, Kwon = puño, Do = camino.'],
 ['¿Quién impulsó la creación del taekwondo?',['El general Choi Hong Hi','Han Chang Kim','Los Hwarang','Kwan Duk Chung'],'El general Choi Hong Hi.'],
@@ -35,7 +34,6 @@ q:[['¿En qué año se adoptó el nombre Taekwondo?',['1955','1945','1966','1973
 'Las autoridades coreanas sostuvieron que el taekwondo era de todo el país y no de una persona: en 1972 se inauguró el <b>Kukkiwon</b> y en <b>1973</b> se creó la <b>WTF</b> (World Taekwondo Federation), con sede en <b>Seúl</b>.',
 'Los estilos se separaron. La <b>ITF</b> adoptó protectores de manos y pies y combate <b>a marcar</b>, sin contacto pleno, y mantuvo sus formas. La <b>WTF</b> mantuvo el contacto con peto y sumó cabezal, inguinal, canilleras y antebrazos; además cambió las formas (<b>hyong</b>) por los <b>poomsae</b>.',
 'El general Choi murió en <b>junio de 2002</b> y la ITF se dividió en varias facciones.'],
-note:'Dato corregido: el apunte dice que la WTF se creó en 1970; fue en 1973.',
 q:[['¿En qué año se fundó la ITF?',['1966','1955','1973','1980'],'Choi fundó la ITF en 1966.'],
 ['¿En qué año se creó la WTF?',['1973','1966','1970','1988'],'La WTF se creó en 1973, con sede en Seúl.'],
 ['¿Cómo es el combate en la ITF?',['A marcar, con protectores de manos y pies','Con contacto pleno y peto electrónico','Sin ningún protector','Solo con formas, sin combate'],'La ITF combate a marcar, sin contacto pleno.'],
@@ -45,7 +43,6 @@ q:[['¿En qué año se fundó la ITF?',['1966','1955','1973','1980'],'Choi fund�
 'En <b>1994</b> se confirmó como deporte olímpico oficial a partir de <b>Sídney 2000</b>, para que todos los países llegaran preparados en igualdad de condiciones. A esa espera se la llamó <b>período de carencia</b>.',
 'Un requisito olímpico era que el público pudiera seguir el resultado en todo momento: se logró con los <b>tableros electrónicos</b>.',
 'Los <b>Juegos Olímpicos</b> se hacen cada 4 años; la <b>olimpíada</b> es el período entre dos juegos. Los <b>Mundiales</b> se hacen cada 2 años desde <b>Seúl 1973</b>. En los <b>Panamericanos</b>, el taekwondo debutó en <b>Indianápolis 1987</b>.'],
-note:'Dato corregido: el apunte dice que el taekwondo está en los Panamericanos desde 1977; debutó en 1987.',
 q:[['¿En qué Juegos Olímpicos fue deporte oficial por primera vez?',['Sídney 2000','Seúl 1988','Barcelona 1992','Atlanta 1996'],'En Seúl 1988 y Barcelona 1992 fue deporte de demostración.'],
 ['¿Qué es una olimpíada?',['El período de 4 años entre dos Juegos Olímpicos','Los Juegos Olímpicos mismos','Un torneo de taekwondo','La ceremonia de apertura'],'Es el período entre dos Juegos Olímpicos.'],
 ['¿Cada cuánto se hacen los Mundiales de taekwondo?',['Cada 2 años','Cada 4 años','Todos los años','Cada 3 años'],'Cada 2 años, desde Seúl 1973.'],
