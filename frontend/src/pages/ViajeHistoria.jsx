@@ -55,6 +55,15 @@ export default function ViajeHistoria() {
         <div className="container">
           <Juego />
 
+          <Link className="acceso-poomsae acceso-historia" to="/estudiar-historia">
+            <span aria-hidden="true">史</span>
+            <div>
+              <strong>¿Querés estudiar el tema?</strong>
+              <small>Resumen, mapa conceptual, tarjetas de repaso y línea de tiempo</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
+
           <h2 className="glosario-titulo">Fechas clave</h2>
           <ol className="hist-fechas">
             {EV.map(([orden, anio, hecho]) => (

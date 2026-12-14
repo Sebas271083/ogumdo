@@ -15,6 +15,7 @@ export const RUTAS_PUBLICAS = [
   '/vocabulario',
   '/reglamento',
   '/viaje-historia',
+  '/estudiar-historia',
   '/contacto',
 ]
 
@@ -78,6 +79,11 @@ export function metaDeRuta(pathname, escuela = {}) {
       titulo: `Historia del taekwondo en juego: de los Hwarang a los Juegos Olímpicos | ${nombre}`,
       descripcion:
         'Un viaje por la historia del taekwondo: los tres reinos de Corea, la ocupación japonesa, Choi Hong Hi, ITF y WTF, el camino olímpico y la llegada a la Argentina, con preguntas y minijuegos.',
+    },
+    '/estudiar-historia': {
+      titulo: `Historia del taekwondo para estudiar: resumen, mapa conceptual y tarjetas | ${nombre}`,
+      descripcion:
+        'Resumen por unidades, mapa conceptual, tarjetas de repaso, línea de tiempo, diferencias entre ITF y WTF, personajes y torneos de la historia del taekwondo.',
     },
     '/contacto': {
       titulo: `Contacto y horarios – Taekwondo en ${zona} | ${nombre}`,

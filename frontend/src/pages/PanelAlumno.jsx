@@ -132,6 +132,14 @@ export default function PanelAlumno() {
             </div>
             <span aria-hidden="true">→</span>
           </Link>
+          <Link className="acceso-poomsae en-panel" to="/estudiar-historia">
+            <span aria-hidden="true">史</span>
+            <div>
+              <strong>Estudiar historia</strong>
+              <small>Resumen, mapa conceptual, tarjetas de repaso y línea de tiempo</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
 
           <div className="kpis">
             {kpis.map(([valor, etiqueta]) => (

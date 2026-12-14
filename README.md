@@ -112,7 +112,13 @@ En `/viaje-historia` está el juego de la historia del taekwondo (siete paradas 
 - Paradas, preguntas, fechas y personajes: `frontend/src/historia/datos.js`.
 - Juego (se descarga solo en esa página): `frontend/src/historia/juego.js`. Las estrellas se guardan en el navegador de cada alumno.
 
-Poomsae, Vocabulario, Reglamento y Viaje por la historia están juntos en el menú **Aprender**.
+## Estudiar historia
+
+En `/estudiar-historia` está el apunte de historia ordenado para estudiar: resumen por unidad, mapa conceptual, tarjetas de repaso, línea de tiempo, ITF y WTF, personajes y torneos. Tiene un botón para imprimir el resumen.
+
+- Contenido: `frontend/src/historia/estudio.js` (las tarjetas suman además las preguntas de las paradas de `datos.js`).
+
+Poomsae, Vocabulario, Reglamento, Viaje por la historia y Estudiar historia están juntos en el menú **Aprender**.
 
 ## Producción
 
@@ -142,7 +148,7 @@ Los textos de `backend/contenido/*.json` quedan dentro de la imagen: para cambia
 
 ## SEO
 
-En producción las páginas públicas (inicio, historia, Sabonim, galería, calendario, material, poomsae, vocabulario, reglamento, viaje por la historia y contacto) se renderizan
+En producción las páginas públicas (inicio, historia, Sabonim, galería, calendario, material, poomsae, vocabulario, reglamento, viaje por la historia, estudiar historia y contacto) se renderizan
 en el servidor con los datos actuales, así Google recibe el contenido completo sin ejecutar JavaScript.
 Cada página lleva:
 

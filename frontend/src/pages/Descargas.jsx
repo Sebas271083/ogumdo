@@ -157,6 +157,14 @@ export default function Descargas() {
             </div>
             <span aria-hidden="true">→</span>
           </Link>
+          <Link className="acceso-poomsae" to="/estudiar-historia">
+            <span aria-hidden="true">史</span>
+            <div>
+              <strong>Estudiar historia</strong>
+              <small>Resumen, mapa conceptual, tarjetas de repaso y línea de tiempo</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </Link>
           {!lista && <div className="cargando-chico">Cargando…</div>}
           {lista && categorias.length === 0 && <div className="empty">Todavía no hay material cargado.</div>}
           {categorias.map((c) => (

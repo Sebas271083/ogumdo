@@ -19,6 +19,7 @@ export const APRENDER = [
   ['/vocabulario', 'Vocabulario en coreano'],
   ['/reglamento', 'Reglamento de combate'],
   ['/viaje-historia', 'Viaje por la historia'],
+  ['/estudiar-historia', 'Estudiar historia'],
 ]
 
 export default function Header() {
